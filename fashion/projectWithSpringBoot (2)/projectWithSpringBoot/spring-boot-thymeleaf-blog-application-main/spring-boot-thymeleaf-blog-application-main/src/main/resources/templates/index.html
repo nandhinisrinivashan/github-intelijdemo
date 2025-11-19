@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fashion Trends</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #ffffff; color: #333; }
+
+        /* NAVBAR */
+        header {
+            width: 100%;
+            padding: 22px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+        }
+
+        .logo img {
+            height: 75px;
+            width: auto;
+            object-fit: cover;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: #777; }
+
+        /* HERO SECTION */
+        .hero { display: flex; align-items: center; justify-content: space-between; padding: 80px; height: 100vh; }
+        .hero-text { width: 50%; }
+        .hero-text h4 { font-size: 16px; letter-spacing: 1px; margin-bottom: 10px; color: #555; }
+        .hero-text h1 { font-family: 'Playfair Display', serif; font-size: 70px; line-height: 1.1; margin-bottom: 20px; font-weight: 700; }
+        .hero-text p { width: 80%; font-size: 16px; line-height: 1.6; color: #555; margin-bottom: 30px; }
+        .read-btn {
+            padding: 12px 30px;
+            border: 2px solid #000;
+            background: transparent;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #000;
+            transition: 0.3s;
+        }
+        .read-btn:hover { background: #000; color: #fff; }
+        .hero-img img { width: 380px; object-fit: cover; border-radius: 6px; }
+
+        /* EXTRA SECTION */
+        .extra-section { padding: 70px 80px; text-align: center; }
+        .extra-section h2 { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 20px; }
+        .extra-section p { font-size: 18px; width: 70%; margin: auto; line-height: 1.8; color: #555; }
+
+        /* COLLECTIONS */
+        .collections { padding: 80px 80px; }
+        .collections h2 { text-align: center; font-family: 'Playfair Display', serif; font-size: 45px; margin-bottom: 50px; color: #222; }
+        .collection-grid { display: flex; justify-content: space-between; gap: 40px; }
+        .collection-card {
+            width: 32%;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            padding-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+        .collection-card:hover { transform: translateY(-8px); box-shadow: 0 15px 45px rgba(0,0,0,0.18); }
+        .collection-card img {
+            width: 65%;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin: 0 auto;
+            display: block;
+            transition: 0.4s ease;
+        }
+        .collection-card:hover img { transform: scale(1.07); }
+        .collection-card h3 { margin-top: 18px; font-size: 22px; font-weight: 600; color: #333; }
+        .collection-card p { font-size: 14.5px; width: 82%; margin: 10px auto; line-height: 1.6; color: #666; }
+
+        /* FOOTER */
+        footer { padding: 40px; text-align: center; background: #000; color: #fff; margin-top: 50px; }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">
+        <img th:src="@{/images/logo.jpeg}" alt="Logo">
+    </div>
+
+    <nav>
+        <ul>
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/about}">About</a></li>
+            <li><a th:href="@{/blog}">Trends</a></li>
+            <li><a th:href="@{/login}">Login</a></li> <!-- fixed -->
+        </ul>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h4>Fashion Blogger & Stylish</h4>
+        <h1>Not just fashion,<br> But Design!</h1>
+        <p>
+            Discover the latest trends, timeless styles, and curated inspiration crafted
+            with passion. Whether you're redefining your wardrobe or exploring bold looks,
+            we help you embrace confidence, creativity, and elegance in every outfit you choose.
+        </p>
+        <a href="#" class="read-btn">READ MORE</a>
+    </div>
+
+    <div class="hero-img">
+        <img th:src="@{/images/model.jpeg}" alt="Model">
+    </div>
+</section>
+
+<!-- EXTRA TEXT -->
+<section class="extra-section">
+    <h2>✨ Elevate Your Style, Every Single Day</h2>
+    <p>
+        Style is more than clothing — it is a voice, a confidence, and an identity.
+        Explore curated looks, guides, trends, and styling secrets crafted to help you redefine fashion
+        in your own way.
+    </p>
+</section>
+
+<!-- LATEST COLLECTIONS -->
+<section class="collections">
+    <h2>Latest Collections</h2>
+    <div class="collection-grid">
+        <div class="collection-card">
+            <img th:src="@{/images/girl.jpg}">
+            <h3>Girls Collection</h3>
+            <p>Trendy western & ethnic wear crafted for modern fashion lovers.</p>
+        </div>
+        <div class="collection-card">
+            <img th:src="@{/images/boy.jpg}">
+            <h3>Boys Collection</h3>
+            <p>Stylish casuals & premium outfits perfect for every occasion.</p>
+        </div>
+        <div class="collection-card">
+            <img th:src="@{/images/child.jpg}">
+            <h3>Kids Collection</h3>
+            <p>Cute, comfortable and playful designs for your little ones.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 Fashion Trends. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

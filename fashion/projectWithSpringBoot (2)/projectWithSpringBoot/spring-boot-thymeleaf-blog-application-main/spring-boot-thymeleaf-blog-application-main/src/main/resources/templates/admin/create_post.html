@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create New Post</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <style>
+        body {
+            background: #f7f7f7;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            margin-top: 40px;
+            max-width: 800px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Create New Blog Post</h2>
+
+    <!-- CREATE POST FORM -->
+    <form th:action="@{/admin/posts/save}" method="post" th:object="${post}">
+
+        <!-- ✅ REQUIRED: CSRF TOKEN TO AVOID 403 ERROR -->
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+        <div class="form-group mb-3">
+            <label for="title">Post Title:</label>
+            <input type="text" id="title" th:field="*{title}" class="form-control" required>
+        </div>
+
+        <div class="form-group mb-3">
+            <label for="content">Content:</label>
+            <textarea id="content" th:field="*{content}" rows="7" class="form-control" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Post</button>
+
+    </form>
+</div>
+
+</body>
+</html>

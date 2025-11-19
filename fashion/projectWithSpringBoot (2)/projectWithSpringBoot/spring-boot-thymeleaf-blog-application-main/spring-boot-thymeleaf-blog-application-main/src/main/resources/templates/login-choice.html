@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login Choice</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ---- Light Grey Premium Background ---- */
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f0f0f0, #e4e4e4, #d8d8d8);
+            padding: 20px;
+        }
+
+        /* ---- Glass Container ---- */
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.35);
+            padding: 70px 90px;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+            transition: 0.4s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 28px 60px rgba(0,0,0,0.18);
+        }
+
+        /* ---- Heading ---- */
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 45px;
+            color: #333;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ---- Login Options ---- */
+        .login-options {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        /* ---- Card Buttons ---- */
+        .login-card {
+            width: 200px;
+            height: 70px;
+            background: linear-gradient(135deg, #d1d1d1, #bfbfbf);
+            color: #333;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 500;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid transparent;
+            transition: 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ---- Shine Effect ---- */
+        .login-card::before {
+            content: "";
+            position: absolute;
+            width: 260%;
+            height: 260%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.15));
+            transform: rotate(25deg);
+            top: -160%;
+            left: -60%;
+            transition: 0.5s ease;
+        }
+
+        .login-card:hover::before {
+            top: -45%;
+        }
+
+        /* ---- Hover Glow ---- */
+        .login-card:hover {
+            border-color: #555;
+            transform: translateY(-4px) scale(1.06);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+
+        .login-card button {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            color: inherit;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Choose Login</h2>
+
+    <div class="login-options">
+        <a th:href="@{/login/admin}" class="login-card">
+            <button>Admin</button>
+        </a>
+
+        <a th:href="@{/login/publisher}" class="login-card">
+            <button>Publisher</button>
+        </a>
+    </div>
+</div>
+</body>
+</html>

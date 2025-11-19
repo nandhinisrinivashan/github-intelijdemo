@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Add/Edit Post</title></head>
+
+<body>
+<h2>Add / Update Post</h2>
+
+<form th:action="@{/post/save}" th:object="${post}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    Title: <input type="text" th:field="*{title}"/> <br>
+    Content: <textarea th:field="*{content}"></textarea> <br>
+
+    <button type="submit">Save Post</button>
+</form>
+
+</body>
+</html>

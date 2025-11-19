@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${post.title} + ' | Fashion Blog'">Post</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<main>
+    <h1 th:text="${post.title}">Post Title</h1>
+    <p th:text="${post.content}">Post content here...</p>
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
